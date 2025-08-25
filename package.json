@@ -1,0 +1,59 @@
+{
+  "name": "teardown-ui-builder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Visual editor + deterministic Lua code generator for Teardown UI scripts",
+  "main": "dist/src/electron/main.js",
+  "scripts": {
+    "clean": "rimraf dist .vite .turbo",
+    "dev": "concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "vite",
+    "dev:electron": "wait-on tcp:5173 && cross-env NODE_ENV=development electron .",
+    "build": "npm run clean && npm run build:renderer && npm run build:electron",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext .ts,.tsx",
+    "preview": "vite preview",
+    "package": "electron-builder",
+    "start": "npx electron ."
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.13.12",
+    "immer": "^10.1.1",
+    "monaco-editor": "^0.52.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.33.0",
+    "@types/node": "^20.11.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^30.5.1",
+    "electron-builder": "^24.13.3",
+    "eslint": "^9.33.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "rimraf": "^5.0.10",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.39.1",
+    "vite": "^7.1.2",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.example.teardownuibuilder",
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "dist/src/electron/main.js"
+    }
+  }
+}
